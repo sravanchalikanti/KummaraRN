@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
-import { Onboarding as OnboardingStore } from '../storage/kv';
+import { Onboarding as OnboardingStore } from '../storage/kv.js';
 
 const stories = [
   {
@@ -23,8 +23,8 @@ const stories = [
   },
 ];
 
-const OnboardingScreen: React.FC = () => {
-  const navigation = useNavigation<any>();
+const OnboardingScreen = () => {
+  const navigation = useNavigation();
   const [index, setIndex] = useState(0);
 
   const isLast = index === stories.length - 1;

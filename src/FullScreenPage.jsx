@@ -4,21 +4,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 const FullScreenPage = () => {
   const { width, height } = useWindowDimensions();
-  const isTablet = Platform.OS === 'ios' && Platform.isPad; // Detect iPad or large tablet
-  
+  const isTablet = Platform.OS === 'ios' && Platform.isPad;
 
   return (
     <SafeAreaView style={styles.safeArea} edges={[]}>
-      {/* Hide the status bar */}
       <StatusBar hidden={true} />
-
       <View style={[styles.container, isTablet && styles.tabletContainer]}>
-        <Text style={[styles.title, isTablet && styles.tabletTitle]}>
-          Fullscreen iPad Example
-        </Text>
-        <Text style={[styles.subtitle, isTablet && styles.tabletSubtitle]}>
-          This screen uses the entire display area.
-        </Text>
+        <Text style={[styles.title, isTablet && styles.tabletTitle]}>Fullscreen iPad Example</Text>
+        <Text style={[styles.subtitle, isTablet && styles.tabletSubtitle]}>This screen uses the entire display area.</Text>
       </View>
     </SafeAreaView>
   );
@@ -27,7 +20,7 @@ const FullScreenPage = () => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#345455', // dark background for full effect
+    backgroundColor: '#345455',
   },
   container: {
     flex: 1,

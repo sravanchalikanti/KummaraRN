@@ -2,19 +2,13 @@ import React from 'react';
 import { StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import LoginScreen from '../screens/LoginScreen';
-import OnboardingScreen from '../screens/OnboardingScreen';
-import HomeScreen from '../screens/HomeScreen';
+import LoginScreen from '../screens/LoginScreen.jsx';
+import OnboardingScreen from '../screens/OnboardingScreen.jsx';
+import HomeScreen from '../screens/HomeScreen.jsx';
 
-export type RootStackParamList = {
-  Login: undefined;
-  Onboarding: undefined;
-  Home: undefined;
-};
+const Stack = createNativeStackNavigator();
 
-const Stack = createNativeStackNavigator<RootStackParamList>();
-
-const RootNavigator: React.FC = () => {
+const RootNavigator = () => {
   return (
     <NavigationContainer>
       <StatusBar barStyle="light-content" />
